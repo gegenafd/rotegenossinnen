@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rote Genoss*innen</title>
+  <style>
+    :root{
+      --red:#a32121;
+      --red-dark:#3f0b0b;
+      --red-soft:rgba(163,33,33,.82);
+      --text:#fff8f8;
+      --muted:rgba(255,255,255,.82);
+      --card:rgba(20,8,8,.56);
+      --line:rgba(255,255,255,.12);
+      --shadow:0 20px 60px rgba(0,0,0,.34);
+      --radius:26px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;overflow-x:hidden}
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      color:var(--text);
+      background:
+        linear-gradient(180deg, rgba(63,11,11,.12), rgba(63,11,11,.12)),
+        url("https://i.imgur.com/2xATVwH.png") center/cover fixed no-repeat;
+      min-height:100vh;
+    }
+
+    .overlay{
+      min-height:100vh;
+      background:
+        linear-gradient(180deg, rgba(63,11,11,.72) 0%, rgba(163,33,33,.86) 44%, rgba(63,11,11,.92) 100%);
+    }
+
+    .page{
+      max-width:1200px;
+      margin:0 auto;
+      padding:18px 14px 40px;
+    }
+
+    .hero{
+      position:relative;
+      overflow:hidden;
+      border-radius:34px;
+      padding:22px;
+      background:rgba(24,8,8,.58);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,.12), transparent 20%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,.05), transparent 18%);
+      pointer-events:none;
+    }
+
+    .hero-inner{
+      position:relative;
+      z-index:1;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .logo{
+      width:72px;
+      height:72px;
+      border-radius:18px;
+      overflow:hidden;
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      box-shadow:0 12px 24px rgba(0,0,0,.18);
+      flex:0 0 auto;
+    }
+
+    .logo img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    h1{
+      margin:0;
+      font-size:clamp(28px, 7vw, 60px);
+      line-height:.95;
+      letter-spacing:-.05em;
+      font-weight:900;
+      max-width:12ch;
+      overflow-wrap:anywhere;
+    }
+
+    .hero p{
+      margin:0;
+      max-width:920px;
+      font-size:clamp(15px, 3.8vw, 18px);
+      line-height:1.75;
+      color:var(--muted);
+    }
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+
+    .tag{
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .cta{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:4px;
+    }
+
+    .btn{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:100%;
+      min-height:52px;
+      border-radius:999px;
+      text-decoration:none;
+      font-size:15px;
+      font-weight:800;
+      transition:.18s ease;
+      border:1px solid transparent;
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .primary{
+      background:linear-gradient(135deg, #ff8d8d, #d64848);
+      color:#fff;
+      box-shadow:0 14px 28px rgba(0,0,0,.20);
+    }
+    .secondary{
+      background:rgba(255,255,255,.08);
+      color:#fff;
+      border-color:rgba(255,255,255,.14);
+    }
+
+    .content{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1fr;
+      gap:12px;
+    }
+
+    .card{
+      position:relative;
+      overflow:hidden;
+      background:rgba(24,8,8,.52);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:18px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .card h2{
+      margin:0 0 10px;
+      font-size:20px;
+      line-height:1.15;
+      color:#fff;
+    }
+
+    .card p, .card li{
+      margin:0;
+      color:var(--muted);
+      font-size:15px;
+      line-height:1.75;
+    }
+
+    .card ul{
+      margin:0;
+      padding-left:18px;
+    }
+
+    .footer{
+      margin-top:12px;
+      font-size:13px;
+      color:rgba(255,255,255,.78);
+      text-align:center;
+      line-height:1.6;
+    }
+
+    @media (min-width: 860px){
+      .page{padding:28px 18px 44px}
+      .hero{padding:30px}
+      .logo{width:92px;height:92px;border-radius:22px}
+      .cta{
+        flex-direction:row;
+        gap:12px;
+      }
+      .btn{width:auto; min-width:220px; padding:0 18px}
+      .content{
+        grid-template-columns:repeat(12,1fr);
+        gap:14px;
+      }
+      .card{padding:22px}
+      .half{grid-column:span 6}
+      .full{grid-column:span 12}
+      .footer{text-align:left}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <main class="page">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="brand">
+            <div class="logo">
+              <img src="https://i.imgur.com/8lgSvvx.jpeg" alt="Logo der Gruppe">
+            </div>
+            <h1>Rote Genoss*innen</h1>
+          </div>
+
+          <p>
+            Eine organisierte Gruppe für Austausch, Infos und gegenseitige Unterstützung.
+            Wir schaffen einen klaren, respektvollen Raum für junge Menschen, die sich politisch links
+            verorten oder sich für Demos, News und aktuelle Themen interessieren.
+          </p>
+
+          <div class="tags">
+            <span class="tag">Austausch</span>
+            <span class="tag">Demos & News</span>
+            <span class="tag">Infos & Support</span>
+            <span class="tag">Geschützter Raum</span>
+          </div>
+
+          <div class="cta">
+            <a class="btn primary" href="https://tally.so/r/J9ZVaX" target="_blank" rel="noopener noreferrer">Beitrittsanfrage</a>
+            <a class="btn secondary" href="https://ko-fi.com/rotegenossinnen/shop" target="_blank" rel="noopener noreferrer">Interner Shop</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="content">
+        <article class="card half">
+          <h2>Wer wir sind</h2>
+          <p>Wir sind eine kleine linke Projekt- und Austauschgruppe mit Fokus auf gute Infos, klare Struktur und respektvollen Umgang.</p>
+        </article>
+
+        <article class="card half">
+          <h2>Was wir machen</h2>
+          <p>Wir teilen Hinweise zu Demos, News und Themen, die für uns wichtig sind. Dazu kommen Gespräche und Einordnung.</p>
+        </article>
+
+        <article class="card half">
+          <h2>Warum beitreten?</h2>
+          <ul>
+            <li>Aktuelle Infos kompakt gebündelt.</li>
+            <li>Austausch mit Leuten mit ähnlichen Interessen.</li>
+            <li>Ein geordneter Einstieg statt Chaos.</li>
+          </ul>
+        </article>
+
+        <article class="card half">
+          <h2>Worauf wir achten</h2>
+          <ul>
+            <li>Respekt und fairer Ton.</li>
+            <li>Verantwortungsvoller Umgang mit Infos.</li>
+            <li>Privatsphäre und Vertrauen.</li>
+          </ul>
+        </article>
+
+        <article class="card full">
+          <h2>Wie der Beitritt läuft</h2>
+          <p>Neue Mitglieder füllen zuerst eine kurze Anfrage aus. So können wir besser einschätzen, wer zur Gruppe passt und den Raum vertrauenswürdig halten.</p>
+        </article>
+      </section>
+
+      <div class="footer">
+        Hinweis: Diese Seite ist für neue Interessierte gedacht. Bitte die Anfrage vollständig ausfüllen, damit wir sie prüfen können.
+      </div>
+    </main>
+  </div>
+</body>
+</html>
